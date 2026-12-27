@@ -18,7 +18,8 @@
   <script src="{{ $isotope.Permalink }}"></script>
   {{ $popupStyle := resources.Get "style/magnific-popup.css" | resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $popupStyle.Permalink }}">
-  <link rel="stylesheet" href="{{ "css/font-awesome.css" | relURL }}">
+  {{ $fontAwesome := resources.Get "style/font-awesome.css" | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $fontAwesome.Permalink }}">
   {{ $popup := resources.Get "scripts/magnific-popup.js" | resources.Fingerprint }}
   <script src="{{ $popup.Permalink }}"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
