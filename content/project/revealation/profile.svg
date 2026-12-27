@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Revealation presentation editor</title>
+  <desc id="desc">A Markdown document is shown beside a clean presentation slide preview.</desc>
+  <rect width="640" height="360" fill="#292929"/>
+  <rect x="90" y="62" width="210" height="214" rx="7" fill="#555"/>
+  <path d="M118 103h118m-118 26h154m-154 26h94m-94 26h136m-136 26h106" stroke="#f2f2f2" stroke-width="7" stroke-linecap="round"/>
+  <path d="M118 103h38" stroke="#ff6a25" stroke-width="7" stroke-linecap="round"/>
+  <path d="M300 169h50" stroke="#999" stroke-width="6"/>
+  <path d="m336 157 14 12-14 12" fill="none" stroke="#ff6a25" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="350" y="62" width="200" height="214" rx="7" fill="#555"/>
+  <rect x="369" y="81" width="162" height="176" rx="3" fill="#f2f2f2"/>
+  <path d="M390 123h120" stroke="#ff6a25" stroke-width="9" stroke-linecap="round"/>
+  <path d="M390 151h92m-92 18h112m-112 18h70" stroke="#999" stroke-width="5" stroke-linecap="round"/>
+</svg>

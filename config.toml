@@ -1,0 +1,59 @@
+baseURL = "/"
+languageCode = "en-us"
+title = "Mindscape"
+enableRobotsTXT = true
+
+[markup]
+      [markup.goldmark]
+            [markup.goldmark.renderer]
+                  unsafe = true
+
+[params]
+      favicon = "images/favicon.png"
+
+[social]
+      github = "https://github.com/lukacu/"
+
+[[menu.main]]
+      identifier = "home"
+      name = "HOME"
+      url = "/"
+      weight = 1
+
+[[menu.main]]
+      identifier = "research"
+      name = "RESEARCH"
+      url = "/research.html"
+      weight = 2
+
+[[menu.main]]
+      identifier = "projects"
+      name = "PROJECTS"
+      url = "/projects.html"
+      weight = 3
+
+[[menu.main]]
+      identifier = "art"
+      name = "ART"
+      url = "/art.html"
+      weight = 4
+
+[[menu.main]]
+      identifier = "design"
+      name = "DESIGN"
+      url = "/design.html"
+      weight = 5
+
+[[menu.social]]
+      name = "GitHub"
+      url = "https://github.com/lukacu/"
+      weight = 1
+      [menu.social.params]
+            icon = "github"
+
+[[menu.social]]
+      name = "LinkedIn"
+      url = "https://www.linkedin.com/in/lukacu"
+      weight = 2
+      [menu.social.params]
+            icon = "linkedin"

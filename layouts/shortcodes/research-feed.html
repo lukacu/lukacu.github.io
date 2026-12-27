@@ -1,0 +1,20 @@
+{{ $source := "https://www.vicos.si/people/luka_cehovin_zajc/meta.json" }}
+{{ $metadata := resources.Get "data/research-meta.json" }}
+{{ with try (resources.GetRemote $source) }}
+  {{ with .Err }}
+    {{ warnf "Could not refresh research metadata from %s; using the checked-in fallback: %s" $source . }}
+  {{ else }}
+    {{ $metadata = .Value }}
+  {{ end }}
+{{ end }}
+{{ $localMetadata := $metadata | resources.Copy "research-meta.json" }}
+<div class="research-feed" data-research-feed data-endpoint="{{ $localMetadata.RelPermalink }}" data-record-base="https://www.vicos.si" data-profile-url="https://www.vicos.si/people/luka_cehovin_zajc/" aria-live="polite">
+  <section class="research-record-group">
+    <h2>Recent projects</h2>
+    <p class="research-feed-status">Loading projects…</p>
+  </section>
+  <section class="research-record-group">
+    <h2>Recent publications</h2>
+    <p class="research-feed-status">Loading publications…</p>
+  </section>
+</div>

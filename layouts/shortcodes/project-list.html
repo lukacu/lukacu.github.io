@@ -1,0 +1,26 @@
+{{ $section := site.GetPage "section" "project" }}
+{{ if and $section $section.RegularPages }}
+  {{ $projects := sort $section.RegularPages "Weight" }}
+  {{ $active := slice }}
+  {{ $archived := slice }}
+  {{ range $projects }}
+    {{ if .Params.archived }}
+      {{ $archived = $archived | append . }}
+    {{ else }}
+      {{ $active = $active | append . }}
+    {{ end }}
+  {{ end }}
+  {{ if $active }}
+    <div class="project-list">
+      {{ range $active }}{{ partial "project-card.html" . }}{{ end }}
+    </div>
+  {{ end }}
+  {{ if $archived }}
+    <section class="archived-projects">
+      <h2>Archived projects</h2>
+      <div class="project-list">
+        {{ range $archived }}{{ partial "project-card.html" . }}{{ end }}
+      </div>
+    </section>
+  {{ end }}
+{{ end }}

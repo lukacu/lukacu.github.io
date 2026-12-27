@@ -1,0 +1,82 @@
+{{ $page := .page }}
+{{ $scopeCategories := .categories | default (slice) }}
+{{ $columns := .columns | default 4 }}
+{{ $showFilters := true }}
+{{ if isset . "showFilters" }}
+  {{ $showFilters = .showFilters }}
+{{ end }}
+{{ $items := where $page.Site.RegularPages "Section" "artworks" }}
+{{ if gt (len $scopeCategories) 0 }}
+  {{ $items = where $items "Params.categories" "intersect" $scopeCategories }}
+{{ end }}
+{{ $items = sort $items "Weight" "asc" }}
+
+<div class="gallery-wrapper" data-columns="{{ $columns }}">
+  {{ if $showFilters }}
+    {{ $filters := slice }}
+    {{ range $items }}
+      {{ range .Params.categories }}
+        {{ $filters = $filters | append . }}
+      {{ end }}
+    {{ end }}
+    {{ $filters = uniq (sort $filters) }}
+
+    <div class="gallery-filters" role="group" aria-label="Filter gallery items">
+      <button type="button" class="gallery-filter active" data-filter="*">All</button>
+      {{ range $filters }}
+        {{ $slug := . | urlize }}
+        <button type="button" class="gallery-filter" data-filter=".cat-{{ $slug }}">{{ . }}</button>
+      {{ end }}
+    </div>
+  {{ end }}
+
+  <div class="gallery">
+    <div class="thumbnail-sizer"></div>
+    {{ range $items }}
+      {{ $img := .Resources.GetMatch "image.*" }}
+      {{ if not $img }}
+        {{ $img = index (.Resources.ByType "image") 0 }}
+      {{ end }}
+      {{ if $img }}
+        {{ $thumb := $img.Fill "340x340 Center" }}
+        {{ $sizeClass := "" }}
+        {{ if gt (mul $img.Width 2) (mul $img.Height 3) }}
+          {{ $thumb = $img.Fill "680x340 Center" }}
+          {{ $sizeClass = "thumbnail-wide" }}
+        {{ else if gt (mul $img.Height 2) (mul $img.Width 3) }}
+          {{ $thumb = $img.Fill "340x680 Center" }}
+          {{ $sizeClass = "thumbnail-tall" }}
+        {{ end }}
+        {{ $full := $img.Fit "1800x1800" }}
+        {{ $desc := .Params.description | default "" }}
+        {{ $date := .Date.Format "January 2006" }}
+        {{ $categoryNames := delimit .Params.categories " · " }}
+        {{ $cats := slice }}
+        {{ range .Params.categories }}
+          {{ $cats = $cats | append (printf "cat-%s" (. | urlize)) }}
+        {{ end }}
+        <div
+          class="thumbnail {{ $sizeClass }} {{ delimit $cats " " }}">
+          <a
+            class="thumbnail-image"
+            href="{{ $full.RelPermalink }}"
+            title="{{ .Title }}"
+            data-description="{{ $desc }}">
+            <img
+              src="{{ $thumb.RelPermalink }}"
+              alt="{{ .Title }}"
+              width="{{ $thumb.Width }}"
+              height="{{ $thumb.Height }}" />
+          </a>
+          <div class="thumbnail-preview">
+            <a class="thumbnail-preview-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{ with $date }}<span class="thumbnail-preview-date">{{ . }}</span>{{ end }}
+            {{ with $categoryNames }}<span class="thumbnail-preview-categories">{{ . }}</span>{{ end }}
+            {{ with $desc }}<span class="thumbnail-preview-description">{{ . }}</span>{{ end }}
+            {{ with .Content }}<div class="thumbnail-preview-content">{{ . }}</div>{{ end }}
+          </div>
+        </div>
+      {{ end }}
+    {{ end }}
+  </div>
+</div>

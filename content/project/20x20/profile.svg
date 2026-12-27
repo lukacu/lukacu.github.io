@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">Twenty by twenty LED display</title>
+  <desc id="desc">A compact LED matrix with a few orange pixels forming a simple signal.</desc>
+  <rect width="640" height="360" fill="#292929"/>
+  <rect x="207" y="43" width="226" height="226" rx="8" fill="#555"/>
+  <path d="M225 61h190v190H225z" fill="none" stroke="#999" stroke-width="2"/>
+  <path d="M244 61v190m19-190v190m19-190v190m19-190v190m19-190v190m19-190v190m19-190v190m19-190v190m19-190v190m19-190v190M225 80h190m-190 19h190m-190 19h190m-190 19h190m-190 19h190m-190 19h190m-190 19h190m-190 19h190m-190 19h190" stroke="#777" stroke-width="2"/>
+  <path d="M263 99h19v19h-19zm38 0h19v19h-19zm38 0h19v19h-19zm-76 38h19v19h-19zm76 0h19v19h-19zm-57 38h19v19h-19zm38 0h19v19h-19z" fill="#ff6a25"/>
+</svg>

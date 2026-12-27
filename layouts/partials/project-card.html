@@ -1,0 +1,38 @@
+{{ $project := . }}
+{{ $profileName := $project.Params.profile | default "profile.svg" }}
+{{ $profile := $project.Resources.GetMatch $profileName }}
+{{ $video := false }}
+{{ with $project.Params.video }}
+  {{ $video = $project.Resources.GetMatch . }}
+{{ end }}
+{{ $link := $project.Params.link }}
+{{ $class := "project-card" }}
+{{ if $project.Params.archived }}{{ $class = printf "%s is-archived" $class }}{{ end }}
+{{ if $link }}
+  <a class="{{ $class }}" href="{{ $link | safeURL }}" target="_blank" rel="noopener noreferrer">
+{{ else }}
+  <article class="{{ $class }}">
+{{ end }}
+  <div class="project-card-media">
+    {{ if $video }}
+      <video autoplay muted loop preload="none" playsinline aria-label="{{ $project.Title }} project video"{{ with $profile }} poster="{{ .RelPermalink }}"{{ end }}>
+        <source src="{{ $video.RelPermalink }}">
+      </video>
+    {{ else if $profile }}
+      <img src="{{ $profile.RelPermalink }}" alt="{{ $project.Title }} project profile">
+    {{ end }}
+  </div>
+  <div class="project-card-body">
+    <h2>{{ $project.Title }}</h2>
+    {{ with $project.Params.description }}<p>{{ . }}</p>{{ end }}
+    {{ with $project.Params.tags }}
+      <ul class="project-tags" aria-label="Project tags">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+    {{ end }}
+  </div>
+{{ if $link }}
+  </a>
+{{ else }}
+  </article>
+{{ end }}

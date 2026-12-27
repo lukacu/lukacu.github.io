@@ -1,0 +1,19 @@
+{{- $categories := slice -}}
+{{- with .Get "categories" -}}
+  {{- range split . "," -}}
+    {{- $categories = $categories | append (strings.TrimSpace .) -}}
+  {{- end -}}
+{{- end -}}
+{{- $columns := 4 -}}
+{{- with .Get "columns" -}}
+  {{- $columns = int . -}}
+{{- end -}}
+{{- if or (lt $columns 1) (gt $columns 8) -}}
+  {{- $columns = 4 -}}
+{{- end -}}
+{{- $showFilters := true -}}
+{{- if isset .Params "filters" -}}
+  {{- $filterSetting := lower (printf "%v" (.Get "filters")) -}}
+  {{- $showFilters = not (in (slice "false" "0" "off" "no") $filterSetting) -}}
+{{- end -}}
+{{- partial "gallery-grid.html" (dict "page" .Page "categories" $categories "columns" $columns "showFilters" $showFilters) -}}

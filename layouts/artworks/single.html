@@ -1,0 +1,27 @@
+{{ define "content" }}
+  <article class="article artwork-detail">
+    <h1 id="title">{{ .Title }}</h1>
+
+    {{ $img := .Resources.GetMatch "image.*" }}
+    {{ if not $img }}
+      {{ $img = index (.Resources.ByType "image") 0 }}
+    {{ end }}
+    {{ with $img }}
+      {{ $full := .Fit "1800x1800" }}
+      <img
+        class="artwork-detail-image"
+        src="{{ $full.RelPermalink }}"
+        alt="{{ $.Title }}"
+        width="{{ $full.Width }}"
+        height="{{ $full.Height }}" />
+    {{ end }}
+
+    <p class="artwork-metadata">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ with .Params.categories }}<span>{{ delimit . " · " }}</span>{{ end }}
+    </p>
+
+    {{ with .Params.description }}<p class="artwork-description">{{ . }}</p>{{ end }}
+    {{ .Content }}
+  </article>
+{{ end }}

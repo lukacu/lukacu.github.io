@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">TraX visual tracking protocol</title>
+  <desc id="desc">An orange tracking box follows an object in a video frame.</desc>
+  <rect width="640" height="360" fill="#292929"/>
+  <rect x="108" y="72" width="424" height="216" rx="8" fill="#555"/>
+  <path d="m135 250 104-100 70 66 64-61 95 95" fill="none" stroke="#999" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="343" cy="171" r="24" fill="#f2f2f2"/>
+  <path d="M278 105h130v130H278z" fill="none" stroke="#ff6a25" stroke-width="6"/>
+</svg>
